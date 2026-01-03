@@ -3,13 +3,14 @@ import numpy as np
 import math as m
 import time as t
 import matplotlib.pyplot as plt
+import statistics as s
 
 def cost_function(W, X, y):
     m = y.shape[0]
     y_hat = X @ W
     return (1/(2*m)) * np.sum((y_hat - y)**2)
 
-def gradient_descent(W, y, X, alpha=0.1, epsilon=1E-5, max_i=int(2E4)):
+def gradient_descent(W, y, X, alpha=0.05, epsilon=1E-6, max_i=int(4E4)):
     m = y.shape[0]
     i = 0
     dW = np.inf
@@ -24,6 +25,10 @@ def gradient_descent(W, y, X, alpha=0.1, epsilon=1E-5, max_i=int(2E4)):
     
     return W
 
+def test(W, X):
+    y_hat = X @ W
+
+    return y_hat
 
 math_df = pd.read_csv("student-mat.csv", sep=";")
 
@@ -64,3 +69,8 @@ W = np.zeros((n, 1))
 
 W = gradient_descent(W, y_train, X_train)
 
+predictions = test(W, X_test)
+print(predictions)
+print(np.mean(predictions))
+print(y_test - predictions)
+print(np.mean(abs(y_test - predictions)))
